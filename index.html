@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kelas Prof. Bagas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;0,800;1,500&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#papan">Kelas Prof. Bagas</a>
+  <nav aria-label="Navigasi"><a href="#papan">Papan tulis</a><a href="#kartu">Kartu identitas</a><a href="#silabus">Silabus</a></nav>
+  <button class="lamp" id="tema" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Mode malam</button>
+</div></header>
+
+<main class="wrap">
+<section id="papan" aria-labelledby="jdl">
+  <div class="frame">
+    <div class="board" id="board">
+      <h1 id="jdl">Kalkulator Prof. Bagas</h1>
+      <p class="sub">Kuliah hari ini: operasi dasar bilangan</p>
+      <div class="fields">
+        <label>Angka pertama<input id="angka1" type="number" inputmode="decimal" placeholder="12"></label>
+        <label>Angka kedua<input id="angka2" type="number" inputmode="decimal" placeholder="5"></label>
+      </div>
+      <div class="hist" id="riwayat" aria-label="Hitungan sebelumnya"></div>
+      <p class="hasil" id="hasil" aria-live="polite">Hasil akan muncul di sini</p>
+    </div>
+    <div class="tray" role="group" aria-label="Pilih operasi">
+      <button class="chalk" data-op="+" aria-label="Tambah">+</button>
+      <button class="chalk" data-op="-" aria-label="Kurang">−</button>
+      <button class="chalk" data-op="*" aria-label="Kali">×</button>
+      <button class="chalk" data-op="/" aria-label="Bagi">÷</button>
+      <button class="chalk" data-op="%" aria-label="Sisa bagi">%</button>
+      <button class="eraser" id="hapus" type="button">Hapus papan</button>
+    </div>
+  </div>
+  <p class="kata" id="kata" aria-live="polite">Silakan mulai. Setelah hasilnya tertulis, Prof. akan menjelaskan operasi yang kamu pilih.</p>
+  <p class="tip">Saat kursor di luar kolom angka, tombol keyboard + - * / % juga memilih kapur.</p>
+</section>
+
+<section class="blok" id="kartu" aria-labelledby="jk">
+  <h2 id="jk">Kartu identitas dosen</h2>
+  <p class="lead">Isi data diri, lalu sahkan kartunya. Gelar Prof. ditambahkan otomatis.</p>
+  <div class="dua">
+    <form id="form" novalidate>
+      <label>Nama lengkap<input id="nama" type="text" autocomplete="off" placeholder="Bagas Cahyo"></label>
+      <label>Tanggal lahir<input id="lahir" type="date"></label>
+      <label>Nomor telepon<input id="telp" type="tel" inputmode="numeric" placeholder="08123456789"></label>
+      <button class="btn" type="submit">Sahkan kartu</button>
+      <p class="status" id="cstatus" aria-live="polite"></p>
+    </form>
+    <article class="idc" aria-label="Kartu identitas">
+      <div class="mono" id="mono">?</div>
+      <h3 id="cn">Nama belum diisi</h3>
+      <p id="cl" class="mut">Tanggal lahir belum diisi</p>
+      <p id="ct" class="mut">Nomor telepon belum diisi</p>
+      <div class="stamp" id="cap">Disahkan</div>
+    </article>
+  </div>
+</section>
+
+<section class="blok" id="silabus" aria-labelledby="js">
+  <h2 id="js">Silabus: dari variabel sampai DOM</h2>
+  <p class="lead">Enam pertemuan, disusun dari catatan belajar JavaScript. Buka tiap pertemuan untuk melihat contoh kodenya.</p>
+  <details><summary><i>Pertemuan 1</i>Variabel</summary><div class="isi"><p>Wadah bernama untuk menyimpan nilai. let boleh diubah, const tidak.</p><pre>let nama = "Jaka"
+const tanggalLahir = "12 Desember"</pre></div></details>
+  <details><summary><i>Pertemuan 2</i>Percabangan</summary><div class="isi"><p>Program memilih jalur berdasarkan kondisi.</p><pre>if (nilai &gt;= 90) {
+  console.log("Nilai A")
+} else if (nilai &gt;= 70) {
+  console.log("Nilai B")
+} else {
+  console.log("Nilai C")
+}</pre></div></details>
+  <details><summary><i>Pertemuan 3</i>Perulangan</summary><div class="isi"><p>Mengulang pekerjaan tanpa menulis ulang. Sisa bagi menentukan genap atau ganjil.</p><pre>for (let i = 1; i &lt;= 100; i++) {
+  if (i % 2 == 0) console.log(i + " genap")
+  else console.log(i + " ganjil")
+}</pre></div></details>
+  <details><summary><i>Pertemuan 4</i>Array</summary><div class="isi"><p>Satu variabel untuk banyak nilai, lengkap dengan push, pop, dan splice.</p><pre>let buah = ["pisang", "jeruk", "apel"]
+buah.push("lemon")
+buah.splice(1, 0, "mangga")</pre></div></details>
+  <details><summary><i>Pertemuan 5</i>Fungsi</summary><div class="isi"><p>Blok kode yang bisa dipanggil berkali-kali dengan data berbeda.</p><pre>function salam(firstname, lastname) {
+  console.log("Assalamualaikum " + firstname + lastname)
+}</pre></div></details>
+  <details><summary><i>Pertemuan 6</i>DOM</summary><div class="isi"><p>JavaScript mengubah isi halaman. Papan tulis di atas bekerja dengan cara ini; <a href="#papan">coba langsung</a>.</p><pre>hasil.innerText = Number(angka1.value) + Number(angka2.value)</pre></div></details>
+</section>
+</main>
+<footer><div class="wrap">Dirancang ulang dari proyek Learning JavaScript: kalkulator dan latihan DOM kini menjadi satu ruang kuliah.</div></footer>
+
+<script src="main.js"></script>
+</body>
+</html>
